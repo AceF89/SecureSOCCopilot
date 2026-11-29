@@ -1,0 +1,8 @@
+title: Cloud audit logging stopped or deleted
+id: soc-0013
+level: critical
+tags: [attack.defense_evasion, attack.t1562.008]
+logsource: {category: cloud}
+detection:
+  stop: {eventName: [StopLogging, DeleteTrail, UpdateTrail]}
+  condition: stop

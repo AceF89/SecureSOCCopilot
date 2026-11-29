@@ -1,0 +1,9 @@
+title: Very large upload to an external address
+id: soc-0009
+level: high
+tags: [attack.exfiltration, attack.t1048]
+logsource: {category: network_connection}
+detection:
+  big: {BytesOut|re: '^[0-9]{9,}$'}
+  internal: {DestinationIp|startswith: '10.'}
+  condition: big and not internal

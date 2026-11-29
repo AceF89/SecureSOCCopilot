@@ -1,0 +1,10 @@
+title: PowerShell download cradle (decoded)
+id: soc-0006
+level: high
+tags: [attack.execution, attack.t1059.001, attack.command_and_control, attack.t1071.001]
+logsource: {category: process_creation}
+detection:
+  cradle:
+    - CommandLineDecoded|contains: ['DownloadString', 'DownloadFile', 'Invoke-WebRequest']
+    - CommandLine|contains: ['DownloadString', 'DownloadFile']
+  condition: cradle

@@ -1,0 +1,10 @@
+title: Encoded PowerShell command line
+id: soc-0005
+level: medium
+tags: [attack.execution, attack.t1059.001, attack.defense_evasion, attack.t1027]
+logsource: {category: process_creation}
+detection:
+  ps: {OriginalFileName: PowerShell.EXE}
+  encoded:
+    CommandLine|contains: [' -enc ', ' -encodedcommand ', ' -e ']
+  condition: ps and encoded

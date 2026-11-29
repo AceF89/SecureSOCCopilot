@@ -1,0 +1,9 @@
+title: Mass file renames on one host (ransomware encryption)
+id: soc-0011
+level: critical
+tags: [attack.impact, attack.t1486]
+logsource: {category: file_event}
+detection:
+  rename: {FileAction: rename}
+  condition: rename | count() by Computer > 50
+timeframe: 2m

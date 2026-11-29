@@ -1,0 +1,9 @@
+title: Access key created by a non-admin identity
+id: soc-0012
+level: high
+tags: [attack.persistence, attack.t1098.001]
+logsource: {category: cloud}
+detection:
+  create: {eventName: CreateAccessKey}
+  admins: {userIdentity|startswith: it.admin}
+  condition: create and not admins

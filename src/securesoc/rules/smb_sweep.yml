@@ -1,0 +1,9 @@
+title: SMB sweep across many hosts
+id: soc-0016
+level: medium
+tags: [attack.discovery, attack.t1046]
+logsource: {category: network_connection}
+detection:
+  smb: {DestinationPort: 445}
+  condition: smb | count() by Computer > 40
+timeframe: 10m

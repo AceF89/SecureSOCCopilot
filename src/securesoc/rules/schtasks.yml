@@ -1,0 +1,10 @@
+title: Scheduled task created from the command line
+id: soc-0014
+level: medium
+tags: [attack.persistence, attack.t1053.005]
+logsource: {category: process_creation}
+detection:
+  sch:
+    OriginalFileName: schtasks.exe
+    CommandLine|contains: /create
+  condition: sch

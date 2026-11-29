@@ -1,0 +1,9 @@
+title: Slow password spray (many failures from one source over hours)
+id: soc-0018
+level: medium
+tags: [attack.credential_access, attack.t1110.003]
+logsource: {category: authentication}
+detection:
+  selection: {LogonResult: failure}
+  condition: selection | count() by SourceIp > 10
+timeframe: 12h

@@ -1,0 +1,10 @@
+title: Registry Run key added
+id: soc-0015
+level: medium
+tags: [attack.persistence, attack.t1547.001]
+logsource: {category: process_creation}
+detection:
+  reg:
+    OriginalFileName: reg.exe
+    CommandLine|contains|all: [' add ', '\CurrentVersion\Run']
+  condition: reg

@@ -1,0 +1,11 @@
+title: LSASS memory dump
+id: soc-0008
+level: critical
+tags: [attack.credential_access, attack.t1003.001]
+logsource: {category: process_creation}
+detection:
+  target: {CommandLine|contains: lsass}
+  method:
+    - CommandLine|contains: [' -ma ', 'MiniDump', 'comsvcs']
+    - OriginalFileName: procdump
+  condition: target and method

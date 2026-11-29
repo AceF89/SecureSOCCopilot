@@ -1,0 +1,9 @@
+title: Successful network logon from outside the corporate network
+id: soc-0002
+level: medium
+tags: [attack.initial_access, attack.t1078]
+logsource: {category: authentication}
+detection:
+  selection: {LogonResult: success, LogonType: 3}
+  internal: {SourceIp|startswith: '10.'}
+  condition: selection and not internal

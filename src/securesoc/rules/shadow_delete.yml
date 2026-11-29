@@ -1,0 +1,11 @@
+title: Shadow copies deleted
+id: soc-0010
+level: critical
+tags: [attack.impact, attack.t1490]
+logsource: {category: process_creation}
+detection:
+  vss:
+    OriginalFileName: VSSADMIN.EXE
+    CommandLine|contains|all: [delete, shadows]
+  wmic: {CommandLine|contains|all: [shadowcopy, delete]}
+  condition: vss or wmic

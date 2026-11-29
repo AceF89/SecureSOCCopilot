@@ -1,0 +1,8 @@
+title: Any PowerShell execution (an over-broad draft)
+id: soc-0019
+level: medium
+tags: [attack.execution, attack.t1059.001]
+logsource: {category: process_creation}
+detection:
+  ps: {OriginalFileName: PowerShell.EXE}
+  condition: ps

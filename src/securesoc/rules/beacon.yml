@@ -1,0 +1,10 @@
+title: Repeated connections to one external host (beaconing)
+id: soc-0007
+level: medium
+tags: [attack.command_and_control, attack.t1071.001]
+logsource: {category: network_connection}
+detection:
+  external: {DestinationPort: 443}
+  internal: {DestinationIp|startswith: '10.'}
+  condition: external and not internal | count() by DestinationIp > 8
+timeframe: 1h

@@ -1,0 +1,9 @@
+title: Failed logon from outside the corporate network
+id: soc-0017
+level: low
+tags: [attack.credential_access, attack.t1110.003]
+logsource: {category: authentication}
+detection:
+  selection: {LogonResult: failure}
+  internal: {SourceIp|startswith: '10.'}
+  condition: selection and not internal

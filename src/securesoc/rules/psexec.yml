@@ -1,0 +1,9 @@
+title: PsExec service started (remote execution over SMB)
+id: soc-0003
+level: high
+tags: [attack.lateral_movement, attack.t1021.002]
+logsource: {category: process_creation}
+detection:
+  by_path: {Image|endswith: '\PSEXESVC.exe'}
+  by_pe: {OriginalFileName: psexesvc.exe}
+  condition: 1 of by_*

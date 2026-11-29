@@ -1,0 +1,12 @@
+title: Office application spawned PowerShell
+id: soc-0004
+level: high
+tags: [attack.initial_access, attack.t1566.001, attack.execution, attack.t1059.001]
+logsource: {category: process_creation}
+detection:
+  parent:
+    ParentImage|endswith: ['\WINWORD.EXE', '\EXCEL.EXE', '\OUTLOOK.EXE', '\POWERPNT.EXE']
+  child:
+    - Image|endswith: '\powershell.exe'
+    - OriginalFileName: PowerShell.EXE
+  condition: parent and child
